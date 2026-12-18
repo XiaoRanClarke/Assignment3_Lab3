@@ -1,0 +1,14 @@
+{
+    "appName": "Donetick",
+    "short_name": "Donetick",
+    "start_url": "/",
+    "description": "A simple app to help with your task managment",
+    "display": "standalone",
+    "icons": [
+        {
+        "src": "Clarke_A3_Icon.png",
+        "type": "image/png",
+        "sizes": "512x512"
+        }
+    ]
+}

@@ -1,12 +1,42 @@
 <script>
+  import { onMount } from 'svelte';
+
   let todoItem = $state('');
   let todoList = $state([]);
+  let ready = $state(false);
 
-  // Derived state to automatically track remaining tasks
-  let remainingCount = $derived(todoList.filter((item) => !item.done).length);
+  let remainingCount = $derived(
+    todoList.filter((item) => !item.done).length
+  );
+
+  // Load saved tasks when the app opens
+  onMount(() => {
+    const savedTasks = localStorage.getItem('donetick-tasks');
+
+    if (savedTasks) {
+      try {
+        todoList = JSON.parse(savedTasks);
+      } catch {
+        todoList = [];
+      }
+    }
+
+    ready = true;
+  });
+
+  // Save tasks whenever they change
+  $effect(() => {
+    if (ready) {
+      localStorage.setItem(
+        'donetick-tasks',
+        JSON.stringify(todoList)
+      );
+    }
+  });
 
   function addItem(event) {
     event.preventDefault();
+
     const trimmed = todoItem.trim();
     if (!trimmed) return;
 
@@ -19,7 +49,6 @@
     todoItem = '';
   }
 
-  // Filter by ID instead of index to prevent accidental deletions
   function removeItem(id) {
     todoList = todoList.filter((item) => item.id !== id);
   }
@@ -28,6 +57,7 @@
     todoList = todoList.filter((item) => !item.done);
   }
 </script>
+
 
 <main class="todo-app">
   <form onsubmit={addItem} class="add-form">
@@ -78,12 +108,12 @@
   .todo-app {
     max-width: 400px;
     margin: 2px auto;
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: Helvetica;
   }
 
   .add-form {
     display: flex;
-    gap: 0.5px;
+    gap: 10px;
     margin-bottom: 10px;
   }
 
@@ -99,14 +129,14 @@
     padding: 0.5px 1px;
     border-radius: 4px;
     border: none;
-    background: #c22424;
-    color: white;
+    background: #cfabe6;
+    color: rgb(143, 117, 175);
     font-size: 20px;
     cursor: pointer;
   }
 
   button:disabled {
-    background: #ccc;
+    background: #b0b0b0;
     cursor: not-allowed;
   }
 
@@ -121,7 +151,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.5px 0;
-    border-bottom: 1px solid #a74141;
+    border-bottom: 1px solid #7141a7;
   }
 
   .todo-item label {
@@ -133,20 +163,20 @@
   }
 
   .done {
-    color: #761e1e;
+    color: #7717ab;
     text-decoration: line-through;
   }
 
   .delete-btn {
     background: transparent;
-    color: #d11a2a;
+    color: #7f1ad1;
     padding: 0.25rem 0.5rem;
-    font-size: 1.25rem;
+    font-size: 25px;
     line-height: 1;
   }
 
   .delete-btn:hover {
-    background: #fee;
+    background: rgb(248, 238, 255);
   }
 
   .todo-footer {
@@ -155,12 +185,12 @@
     align-items: center;
     margin-top: 1rem;
     font-size: 0.875rem;
-    color: #761e1e;
+    color: #5d1e76;
   }
 
   .clear-btn {
     background: transparent;
-    color: #761e1e;
+    color: #4e1e76;
     padding: 0.25rem 0.5rem;
     font-size: 0.875rem;
     text-decoration: underline;
@@ -168,7 +198,7 @@
 
   .empty-state {
     text-align: center;
-    color: #761e1e;
+    color: #511e76;
     font-style: italic;
   }
 </style>
