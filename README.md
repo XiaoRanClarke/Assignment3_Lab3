@@ -1,3 +1,2 @@
-# Notes!
-
-This is a to-do list inspired by class 10 demo for WEB 3 class.
+# A3 - Updated version of A2!
+This is the submission for A3. It is an updated version of A2.# Assignment3_Lab3
